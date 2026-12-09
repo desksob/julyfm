@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>July Radio — Cover Maker</title>
+<meta name="description" content="Make a July Radio show cover: your picture, the show name, the date and time.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  try { if (localStorage.getItem('july-theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
+  // Public Cover Maker (covergen.july.rip, 9 Dec 2026). Fonts come from the july-covergen Worker;
+  // when testing on this computer they come from /_fonts/ instead.
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.CV_FONT_BASE = '/_fonts/';
+  window.CV_AUTORENDER = true;
+</script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root { --bg:#ffffff; --ink:#0a0a0a; --border:#0a0a0a; --muted:#6e6e6e; --dim:#b0b0b0; --hair:#e2e2e2; --bar:#0a0a0a; --bar-ink:#ffffff; --logo-filter:none; --danger:#d0342c; }
+  html[data-theme="dark"] { --bg:#0a0a0a; --ink:#f5f5f5; --border:#f5f5f5; --muted:#9a9a9a; --dim:#555555; --hair:#262626; --bar:#f5f5f5; --bar-ink:#0a0a0a; --logo-filter:invert(1); --danger:#ff5a52; }
+  html, body { background: var(--bg); }
+  body { color: var(--ink); font-family: 'IBM Plex Mono', 'Courier New', monospace; font-size: 12px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+  header img { height: 56px; display: block; filter: var(--logo-filter); }
+  header nav { display: flex; gap: 16px; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+  header nav a, header nav button { text-decoration: none; background: none; border: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+  header nav a:hover, header nav button:hover { text-decoration: underline; }
+  main { max-width: 980px; margin: 24px auto 80px; padding: 0 20px; }
+  .window { border: 1px solid var(--border); }
+  .section-title { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--bar); color: var(--bar-ink); padding: 8px 12px; }
+  .window-body { padding: 16px; }
+  .intro { font-size: 11px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+  .hint { font-size: 11px; color: var(--muted); line-height: 1.6; }
+  .field { margin-bottom: 18px; }
+  .field-label { font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  input[type=text], input[type=time], input[type=date], select { width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 0; color: var(--ink); font-family: inherit; font-size: 12px; padding: 9px 10px; outline: none; -webkit-appearance: none; appearance: none; }
+  select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 30px; }
+  input::placeholder { color: var(--dim); }
+  input:focus, select:focus { box-shadow: inset 0 0 0 1px var(--border); }
+  input[type=range] { width: 100%; padding: 0; border: none; accent-color: var(--ink); }
+  .btn { background: var(--ink); border: 1px solid var(--ink); color: var(--bg); font-family: inherit; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 9px 16px; border-radius: 0; cursor: pointer; white-space: nowrap; }
+  .btn:hover { background: var(--bg); color: var(--ink); }
+  .btn:disabled { opacity: 0.4; cursor: default; }
+  .btn.secondary { background: var(--bg); color: var(--ink); border-color: var(--border); }
+  .btn.secondary:hover { background: var(--ink); color: var(--bg); }
+  .btn.small { font-size: 9px; padding: 6px 10px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .msg { font-size: 11px; padding: 9px 12px; margin-bottom: 16px; display: none; border: 1px solid var(--border); }
+  .msg.success { display: block; background: var(--ink); color: var(--bg); }
+  .msg.error { display: block; border-color: var(--danger); color: var(--danger); }
+  .export-layout { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; }
+  .export-side { flex: 1; min-width: 260px; }
+  .export-canvas-wrap { width: 380px; max-width: 100%; position: sticky; top: 16px; }
+  .export-status { font-size: 10px; color: var(--muted); margin-top: 8px; letter-spacing: 0.05em; }
+  .cv-when { display: flex; gap: 6px; }
+  .cv-partner-opts { margin-top: 12px; }
+  .cv-partner-opts input[type=range] { margin-bottom: 10px; }
+  .cv-font-note { border: 1px solid var(--border); padding: 10px 12px; font-size: 11px; line-height: 1.6; margin-bottom: 14px; display: none; }
+  .cv-thumbs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .cv-thumb { position: relative; width: 64px; height: 64px; border: 1px solid var(--border); cursor: pointer; overflow: hidden; }
+  .cv-thumb.on { outline: 3px solid var(--ink); outline-offset: -3px; }
+  .cv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cv-thumb span { position: absolute; left: 2px; bottom: 2px; background: var(--bar); color: var(--bar-ink); font-size: 9px; padding: 1px 4px; }
+  .cv-thumb button { position: absolute; top: 2px; right: 2px; width: 16px; height: 16px; border: none; background: var(--bar); color: var(--bar-ink); font-size: 9px; line-height: 16px; padding: 0; cursor: pointer; display: none; }
+  .cv-thumb button.cv-left { right: auto; left: 2px; }
+  .cv-thumb:hover button { display: block; }
+  footer { text-align: center; font-size: 10px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; padding: 0 20px 40px; }
+  @media (max-width: 700px) {
+    header { padding: 8px 12px; } header img { height: 44px; }
+    main { margin-top: 14px; padding: 0 12px; }
+    .export-canvas-wrap { position: static; width: 100%; order: -1; }
+    .btn-row { flex-direction: column; } .btn-row .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <a href="https://july.rip" aria-label="July Radio"><img src="/july-radio-logo-header.png" alt="July Radio"></a>
+  <nav><a href="https://july.rip">Listen</a><button type="button" onclick="cgTheme()" id="cgThemeBtn">Dark</button></nav>
+</header>
+<main>
+  <div class="window">
+    <div class="section-title">Cover Maker</div>
+    <div class="window-body">
+      <p class="intro">Make a July Radio show cover. Add a picture, type the show, save it. Your pictures stay on your device: nothing is uploaded.</p>
+      <div class="msg" id="cvMsg"></div>
+      <div class="cv-font-note" id="cvFontNote">The cover font did not load. Check the internet and reload the page.</div>
+      <div class="export-layout">
+        <div class="export-side">
+          <div class="field">
+            <label class="field-label">Style</label>
+            <select id="cvStyle" onchange="cvStyleChanged()">
+              <option value="new">New (.rip logo, date and time)</option>
+              <option value="classic">Classic (big caps, LIVE ▶ JULY.RIP)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="field-label">Size</label>
+            <select id="cvSize" onchange="cvRender()">
+              <option value="tall">Tall 1080 x 1440 (Instagram post)</option>
+              <option value="square">Square 1080 x 1080</option>
+            </select>
+          </div>
+          <div class="field" id="cvDrop">
+            <label class="field-label">Pictures</label>
+            <div class="cv-thumbs" id="cvThumbs"></div>
+            <input type="file" id="cvFile" accept="image/*" multiple style="display:none;" onchange="cvAddFiles(this.files); this.value='';">
+            <button class="btn secondary small" onclick="document.getElementById('cvFile').click()">+ Add pictures</button>
+            <div class="hint" id="cvHint" style="margin:8px 0 0;"></div>
+          </div>
+          <div class="field cv-new-only">
+            <label class="field-label">Date and time</label>
+            <div class="cv-when"><input type="date" id="cvDate" onchange="cvFillDate()"><input type="time" id="cvTime" onchange="cvFillDate()"></div>
+            <input type="text" id="cvDateLine" oninput="cvRender()" placeholder="e.g. Wed 9th Dec | 20:00 eat" style="margin-top:6px;">
+          </div>
+          <div class="field"><label class="field-label">Top line</label><input type="text" id="cvLine1" placeholder="e.g. Genre Infocus" oninput="cvRender()"></div>
+          <div class="field"><label class="field-label">Second line</label><input type="text" id="cvLine2" placeholder="e.g. Bell Curve Rock w/ Okul" oninput="cvRender()"></div>
+          <div class="field cv-new-only">
+            <label class="field-label">Partner logo (optional)</label>
+            <input type="file" id="cvPartnerFile" accept="image/*" style="display:none;" onchange="cvPartnerFile(this.files[0]); this.value='';">
+            <div class="btn-row"><button class="btn secondary small" id="cvPartnerAdd" onclick="cvEl('cvPartnerFile').click()">+ Add partner logo</button><button class="btn secondary small" id="cvPartnerDel" onclick="cvPartnerRemove()">Remove</button></div>
+            <div id="cvPartnerOpts" class="cv-partner-opts">
+              <label class="field-label">How visible</label><input type="range" id="cvPartnerOpacity" min="10" max="100" value="75" oninput="cvRender()">
+              <label class="field-label">Stretch wider</label><input type="range" id="cvPartnerStretch" min="100" max="200" value="130" oninput="cvRender()">
+              <label class="field-label">Size</label><input type="range" id="cvPartnerSize" min="40" max="160" value="100" oninput="cvRender()">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label">Text and logo colour</label>
+            <select id="cvText" onchange="cvRender()"><option value="auto">Auto (from the picture)</option><option value="white">White</option><option value="black">Black</option></select>
+          </div>
+          <div class="field">
+            <label class="field-label">Grain</label>
+            <input type="range" id="cvGrain" min="0" max="100" value="0" oninput="cvRender()">
+          </div>
+          <div class="btn-row">
+            <button class="btn" onclick="cvSaveImage()">Save as Image</button>
+            <button class="btn secondary" id="cvVideoBtn" style="display:none;" onclick="cvSaveVideo()">Save as Video</button>
+            <button class="btn secondary" id="cvGifBtn" style="display:none;" onclick="cvSaveGif()">Save as GIF</button>
+          </div>
+          <div class="export-status" id="cvStatus"></div>
+          <a id="cvDownload" download style="display:none;"></a>
+        </div>
+        <div class="export-canvas-wrap">
+          <canvas id="cvCanvas" width="1080" height="1440" style="width:100%;border:1px solid var(--border);display:block;background:#1a1a1a;"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>July Radio · Nairobi · <a href="https://july.rip">july.rip</a></footer>
+<script>
+  function cgTheme() {
+    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (dark) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', 'dark');
+    try { localStorage.setItem('july-theme', dark ? 'light' : 'dark'); } catch (e) {}
+    document.getElementById('cgThemeBtn').textContent = dark ? 'Dark' : 'Light';
+  }
+  if (document.documentElement.getAttribute('data-theme') === 'dark') document.getElementById('cgThemeBtn').textContent = 'Light';
+</script>
+<script src="/covers.js?v=1"></script>
+</body>
+</html>
