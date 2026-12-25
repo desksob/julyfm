@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>shujaa</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="shujaa. Deep house DJ and producer, Nairobi. Music, gigs and bookings.">
+<style>
+@font-face{font-family:Helv;src:local("Helvetica-Bold"),local("Helvetica Bold"),url(heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--g:#fff;--k:#000;--pad:max(16px,1.6vw);--big:clamp(68px,11.6vw,150px);--mid:clamp(26px,4.4vw,58px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--k);font:700 17px/1.25 Helv,Helvetica,Arial,sans-serif;letter-spacing:-.02em;overflow-x:clip;transition:background-color .5s;padding-bottom:60px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+h1,h2,h3,p,ul{margin:0;padding:0;font-size:inherit}ul{list-style:none}
+h2{font-size:var(--big);line-height:.88;letter-spacing:-.055em}
+button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+section{padding:clamp(56px,9vw,130px) var(--pad)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;height:calc(100vh - 60px);height:calc(100svh - 60px);min-height:560px;padding:var(--pad);overflow:hidden;touch-action:pan-y;isolation:isolate;background:var(--g);transition:background-color .5s;user-select:none;-webkit-user-select:none}
+.hero h1{font-size:33.5vw;line-height:.74;letter-spacing:-.07em;margin:0 0 0 -.05em;padding-top:.05em}
+.hero nav{position:relative;z-index:3;margin-top:.72em;font-size:clamp(34px,10.4vw,60px);line-height:.98;letter-spacing:-.055em;display:flex;flex-wrap:wrap;column-gap:.3em}
+.hero .me{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:78%;object-fit:cover;object-position:50% 22%;mix-blend-mode:multiply;pointer-events:none}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#dot{position:absolute;z-index:4;right:var(--pad);bottom:16px;width:48px;height:48px;border-radius:50%;background:#fff}
+#clock{position:absolute;z-index:1;left:var(--pad);bottom:23%;width:4.6em;line-height:1.1;font-size:16px}
+@media(min-width:760px) and (min-aspect-ratio:1/1){
+.hero h1{font-size:min(20.5vw,58vh)}
+.hero nav{flex-direction:column;align-items:flex-start;margin-top:.6em;font-size:clamp(40px,min(6.2vw,10.5vh),104px)}
+.hero .me{left:auto;right:0;width:56%;height:100%;object-position:50% 30%}
+#clock{bottom:18px;width:auto}}
+</style>
+<header class="hero" id="top">
+  <img class="me" src="profile.jpg" alt="shujaa in profile, hood up, lit from behind">
+  <h1>shujaa</h1>
+  <nav aria-label="Main"><a href="#book">→book</a><a href="#music">→music</a><a href="#mashujaa">→radio</a><a href="#gigs">→gigs</a><a href="https://instagram.com/shujaa.ofc">→IG</a></nav>
+  <canvas aria-hidden="true"></canvas>
+  <p id="clock">Nairobi</p>
+  <button id="dot" type="button" aria-label="Change the page colour"></button>
+</header>
+
+<style>
+.deep{background:#000;color:#fff;padding:0;position:relative;display:grid}
+.deep img{width:100%;height:min(130vw,920px);object-fit:cover;object-position:50% 24%;display:block}
+.deep div{padding:28px var(--pad) clamp(56px,9vw,110px);display:grid;gap:26px}
+.deep p{font-size:clamp(22px,2.5vw,34px);line-height:1.18;letter-spacing:-.04em;max-width:24em}
+.deep .rip{white-space:nowrap}.deep .rip img{display:inline-block;width:auto;height:1.24em;min-height:0;margin:-.12em 0 -.183em;vertical-align:baseline}
+.deep button{justify-self:start;min-height:44px}
+@media(min-width:760px){.deep{grid-template-columns:1fr 1fr;align-items:stretch}.deep img{height:100%;min-height:680px}.deep div{align-content:space-between;padding-top:var(--pad);padding-bottom:var(--pad)}}
+</style>
+<section class="deep" id="about">
+  <img src="eyes.jpg" loading="lazy" alt="shujaa pulling a black scarf up to his eyes">
+  <div>
+    <h2>gone<br>deep.</h2>
+    <p id="bio">shujaa is a DJ and producer from Nairobi. He plays and makes deep house. His single “Solace” is out now on ZYNC Records, and he has his own series, MASHUJAA FM, on <a class="rip" href="https://july.rip"><img src="july-rip.png" width="324" height="160" alt="July"></a>, the independent Nairobi radio station.</p>
+    <button type="button" id="copybio">→copy bio</button>
+  </div>
+</section>
+
+<style>
+#music{padding-inline:0;overflow:hidden}
+#music>h2,.info{margin-inline:var(--pad)}
+.row{--d:min(78vw,560px,58vh);display:flex;gap:clamp(12px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px calc(50vw - var(--d)/2) 30px}
+.row::-webkit-scrollbar{display:none}
+.stage{position:relative}#gl{position:absolute;inset:-30px 0;width:100%;height:calc(100% + 60px);pointer-events:none}.row{position:relative}.row.gl span{opacity:0}.step{align-items:center}
+.disc{flex:none;width:var(--d);aspect-ratio:1;scroll-snap-align:center;position:relative;border-radius:50%;display:block}
+.disc span{position:absolute;inset:0;border-radius:50%;-webkit-mask:radial-gradient(circle,#0000 7.2%,#000 7.5%);mask:radial-gradient(circle,#0000 7.2%,#000 7.5%);overflow:hidden}
+.disc img,.disc svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%}
+.disc svg{fill:#fff;font-size:15px;letter-spacing:-.02em}.disc .dark{fill:#000}
+.disc span::before{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;background:radial-gradient(circle,#ddd 0 10%,#bbb 10.3% 10.8%,#fff6 11% 17%,#0000 17.3%);box-shadow:inset 0 0 0 3px #fff8,inset 0 0 0 5px #0003}
+.disc span::after{content:"";position:absolute;inset:0;z-index:3;border-radius:50%;background:conic-gradient(from 20deg,#fff0 0 8%,#fff5 13%,#fff0 18% 56%,#fff4 62%,#fff0 68%)}
+.info{display:grid;gap:20px}
+.info h3{font-size:var(--mid);line-height:.95;letter-spacing:-.05em}
+.info .th img{display:block;width:100%;height:auto}
+.info li{display:flex;justify-content:space-between;gap:16px;border-top:2px solid;padding:11px 0}.info ul{border-bottom:2px solid}
+.go{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--mid);letter-spacing:-.05em;line-height:1.1}
+.step{display:flex;justify-content:space-between;margin-inline:var(--pad)}.step button{font-size:var(--mid);width:56px;height:64px;line-height:1;text-align:left}.step button:last-child{text-align:right}
+@media(min-width:760px){.info{grid-template-columns:1fr 1fr;align-items:start}.info .go{grid-column:2}.info .th{grid-row:2/5}.info h3{grid-row:1}}
+</style>
+<section id="music">
+  <h2>music</h2>
+  <div class="stage"><canvas id="gl" aria-hidden="true"></canvas>
+  <div class="row" id="row" tabindex="0" role="group" aria-label="Releases and mixes, swipe sideways"></div></div>
+  <div class="step"><button type="button" id="prev" aria-label="Previous disc">←</button><span id="flip" hidden>tap to flip</span><button type="button" id="next" aria-label="Next disc">→</button></div>
+  <div class="info" id="info" aria-live="polite"></div>
+</section>
+
+<style>
+#mashujaa{background:#000;color:#fff;padding-inline:0}
+#mashujaa h2{font-size:calc((100vw - 2*var(--pad))/6.65);letter-spacing:-.065em;white-space:nowrap;margin:0 var(--pad) 0 calc(var(--pad) - .05em)}
+.about{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:22px var(--pad) 0;font-size:clamp(20px,2.5vw,34px);line-height:1.1;letter-spacing:-.04em}
+.about a{display:inline-block;margin-top:.7em}.about img{flex:none;width:clamp(116px,20vw,280px);height:auto}
+.posters{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;padding:32px var(--pad) 0}.posters::-webkit-scrollbar{display:none}
+.posters img{display:block;flex:0 0 min(76vw,420px);width:min(76vw,420px);height:auto;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
+@media(min-width:760px){.posters img{flex:1 1 0;width:0}}
+</style>
+<section id="mashujaa">
+  <h2>MASHUJAA FM</h2>
+  <div class="about"><div><p>shujaa’s series on July Radio<br>Tuesdays, 20:00 EAT</p><a href="https://july.rip">→listen live</a></div>
+  <img src="mashujaa.png" width="745" height="542" alt="Mashujaa logo"></div>
+  <div class="posters" tabindex="0" role="group" aria-label="MASHUJAA FM shows, swipe sideways">
+    <img src="m-shujaa.jpg" loading="lazy" alt="Tuesday 22 December, 20:00 EAT, with Shujaa">
+    <img src="m-ethan.jpg" loading="lazy" alt="Tuesday 15 December, 20:00 EAT, with Ethan Amani">
+    <img src="m-lyn.jpg" loading="lazy" alt="Tuesday 8 December, 20:00 EAT, with Lyn">
+  </div>
+</section>
+
+<style>
+#gigs{background:#000;color:#fff;padding-inline:0;padding-top:0}
+#gigs img{display:block;width:100%;height:min(74vw,66vh);object-fit:cover;object-position:52% 25%}
+#gigs h2,#giglist{margin:28px var(--pad) 0}
+#giglist li{display:grid;grid-template-columns:5.2em 1fr auto;gap:12px;border-top:2px solid;padding:14px 0;font-size:clamp(18px,2.4vw,30px);letter-spacing:-.035em}
+#giglist li.past{opacity:.55}
+#giglist .none{display:block;font-size:var(--mid);line-height:1;letter-spacing:-.05em;border:0;padding:0}
+</style>
+<section id="gigs">
+  <img src="live.jpg" loading="lazy" alt="Two DJs at the decks under red and blue light">
+  <h2>gigs</h2>
+  <ul id="giglist"></ul>
+</section>
+
+<style>
+#book form{display:grid;gap:0 28px;margin-top:34px}
+#book label{display:grid;border-top:2px solid;padding:10px 0 4px}
+#book input,#book select{font:inherit;font-size:clamp(24px,3.2vw,42px);letter-spacing:-.045em;color:inherit;background:none;border:0;border-radius:0;padding:4px 0;width:100%;min-height:48px;outline-offset:0;-webkit-appearance:none;appearance:none;text-align:left}
+#book input::placeholder{color:inherit;opacity:.5}
+#book .go{margin-top:26px}#book .go button{letter-spacing:-.05em;text-align:left}
+#book .mail{margin-top:24px;overflow-wrap:anywhere}
+@media(min-width:760px){#book form{grid-template-columns:1fr 1fr}#book .go{grid-column:1/-1}}
+</style>
+<section id="book">
+  <h2>book<br>shujaa</h2>
+  <form id="form">
+    <label for="f-name">Your name<input id="f-name" autocomplete="name" placeholder="name or promoter"></label>
+    <label for="f-date">Date<input id="f-date" type="date"></label>
+    <label for="f-venue">Venue<input id="f-venue" placeholder="where is it?"></label>
+    <label for="f-city">City<input id="f-city" placeholder="Nairobi"></label>
+    <label for="f-set">Set length<select id="f-set"><option value="">not sure yet</option><option>1 hour</option><option>90 minutes</option><option>2 hours</option><option>3 hours or more</option></select></label>
+    <label for="f-kind">What is it?<input id="f-kind" placeholder="club, festival, private"></label>
+    <div class="go"><a id="send" href="mailto:bookings.shujaa@gmail.com">→open email</a><button type="button" id="copymsg">→copy message</button></div>
+  </form>
+  <p class="mail">Nothing sends until you send it from your own email. Or write straight to <a href="mailto:bookings.shujaa@gmail.com"><u>bookings.shujaa@gmail.com</u></a></p>
+</section>
+
+<style>
+footer{background:#000;color:#fff;padding:clamp(48px,7vw,90px) var(--pad) 28px}
+footer li a{display:block;font-size:clamp(40px,14.2vw,150px);line-height:.98;letter-spacing:-.06em}
+footer p{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 0}
+.july{display:flex;align-items:center;gap:9px;min-height:44px;perspective:300px}.july:hover{text-decoration:none}
+.july img{display:block;width:34px;height:34px;animation:flip 1.1s cubic-bezier(.2,.7,.2,1) both}
+.july.wait img{animation:none;opacity:0}
+@keyframes flip{from{transform:rotateY(-540deg) scale(.4);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
+.bar{position:fixed;z-index:9;inset:auto 0 0;height:60px;background:#000;color:#fff;border-top:1px solid #444;display:flex;align-items:center;gap:12px;padding:0 var(--pad)}
+.bar img{width:40px;height:40px;border-radius:50%;flex:none;animation:spin 5s linear infinite;-webkit-mask:radial-gradient(circle,#0000 9%,#000 11%);mask:radial-gradient(circle,#0000 9%,#000 11%)}
+.bar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar a{white-space:nowrap;line-height:60px}
+@keyframes spin{to{transform:rotate(1turn)}}
+</style>
+<footer>
+  <ul>
+    <li><a href="https://instagram.com/shujaa.ofc">→instagram</a></li>
+    <li><a href="https://open.spotify.com/artist/32WURKno5fV7Yi5eqKfXeZ">→spotify</a></li>
+    <li><a href="https://music.apple.com/ke/artist/shujaa/6827214510">→apple music</a></li>
+    <li><a href="https://youtube.com/@shujaamusic">→youtube</a></li>
+  </ul>
+  <p><a class="july" id="july" href="https://july.rip">part of <img src="july-square.png" width="34" height="34" alt="July"></a><a href="#top">↑top</a></p>
+</footer>
+<aside class="bar" aria-label="Selected music"><img id="bimg" alt=""><b id="btitle"></b><a id="blink" href="#music"></a></aside>
+
+<script>
+{
+/* ---------- edit these two lists ---------- */
+const YT='https://www.youtube.com/@july-radio';
+const music=[
+ {t:'Solace',kind:'Single, ZYNC Records, 3 November 2026',img:'d-solace.jpg',plain:1,col:'#b9b6ae',
+  tracks:['Solace','Solace (Extended Mix)'],
+  links:[['spotify','https://open.spotify.com/artist/32WURKno5fV7Yi5eqKfXeZ'],['apple music','https://music.apple.com/ke/album/solace-single/6818749564']]},
+ {t:'PE$OS set',kind:'Deep house set, PE$OS Pop Up, Nairobi',img:'d-pesos.jpg',thumb:'thumb-pesos.jpg',col:'#ff4b33',tracks:[],links:[['youtube','https://www.youtube.com/watch?v=GBkB32owP3o']]},
+ {t:'Studio set',kind:'Studio mix',img:'d-studio.jpg',col:'#6f93ff',tracks:[],links:[['july on youtube',YT]]},
+ {t:'b2b Spice Hertz',kind:'Studio mix, back to back',img:'d-b2b.jpg',col:'#ffd02e',tracks:[],links:[['july on youtube',YT]]}
+];
+/* a gig looks like: {date:'2027-01-16',venue:'Venue',city:'Nairobi',tickets:'https://...'} ; past ones move down by themselves */
+const gigs=[];
+/* ------------------------------------------ */
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const paint=c=>document.documentElement.style.setProperty('--g',c);
+
+/* clock */
+const tick=()=>$('clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Nairobi'}).format(new Date())+' in Nairobi';
+tick();setInterval(tick,10000);
+
+/* discs */
+const row=$('row');
+row.innerHTML=music.map((m,i)=>`<button type="button" class="disc" data-i="${i}" aria-label="${esc(m.t)}"><span><img src="${m.img}" alt=""><svg class="${m.dark?'dark':''}" viewBox="0 0 300 300" aria-hidden="true"><path id="arc${i}" fill="none" d="M150 150m-126 0a126 126 0 1 1 252 0a126 126 0 1 1 -252 0"/><text><textPath href="#arc${i}" startOffset="17%">${m.plain?'':'shujaa, '+esc(m.t)}</textPath></text></svg></span></button>`).join('');
+const discs=[...row.children];let cur=-1,c=0;
+const pick=(i,colour)=>{
+  if(colour){paint(music[i].col);c=i+1;dot()}
+  if(i===cur)return;cur=i;const m=music[i],[n,u]=m.links[0];
+  $('info').innerHTML=`<h3>${esc(m.t)}</h3>${m.thumb?`<a class="th" href="${esc(u)}"><img src="${m.thumb}" alt="Watch ${esc(m.t)}"></a>`:''}<ul><li>${esc(m.kind)}</li>${m.tracks.map(t=>`<li><span>${esc(t)}</span><span>shujaa</span></li>`).join('')}</ul><div class="go">${m.links.map(l=>`<a href="${esc(l[1])}">→${esc(l[0])}</a>`).join('')}</div>`;
+  $('bimg').src=m.img;$('btitle').textContent=m.t;$('blink').href=u;$('blink').textContent='→'+n;
+};
+const mid=d=>d.offsetLeft+d.offsetWidth/2-row.clientWidth/2;
+const to=i=>row.scrollTo({left:mid(discs[Math.max(0,Math.min(discs.length-1,i))]),behavior:calm?'auto':'smooth'});
+let turned=false;
+row.addEventListener('scroll',()=>{
+  const x=row.scrollLeft;let b=0;
+  discs.forEach((d,i)=>{const o=mid(d)-x;if(!calm)d.firstChild.querySelectorAll('img,svg').forEach(e=>e.style.transform=`rotate(${o*.32}deg)`);if(Math.abs(o)<Math.abs(mid(discs[b])-x))b=i});
+  if(x>4)turned=true;
+  pick(b,turned);
+},{passive:true});
+discs.forEach((d,i)=>d.addEventListener('click',()=>{turned=true;pick(i,true);to(i)}));
+$('prev').onclick=()=>to(cur-1);$('next').onclick=()=>to(cur+1);
+row.addEventListener('keydown',e=>{const s={ArrowLeft:-1,ArrowRight:1}[e.key];if(s){e.preventDefault();to(cur+s)}});
+pick(0,false);
+
+/* 3D discs: plain WebGL, drawn over the swipe row. If it can't start, the flat discs stay. */
+const disc3d=async()=>{
+  const cv3=$('gl'),gl=cv3.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});if(!gl)return;
+  const VS=`attribute vec3 p;attribute vec3 n;attribute float k;uniform mat3 R;uniform vec3 C;uniform float S;uniform vec2 V;uniform float P;varying vec3 w,N,l;varying float K;
+  void main(){vec3 q=R*(p*S)+C;w=q;N=R*n;l=p;K=k;gl_Position=vec4(q.x*2./V.x,q.y*2./V.y,-q.z/4000.,1.-q.z/P);}`;
+  const FS=`precision highp float;varying vec3 w,N,l;varying float K;uniform mat3 R;uniform vec3 C;uniform float P;uniform sampler2D T;
+  vec3 bump(vec3 x){return max(vec3(0.),1.-x*x);}
+  vec3 spec(float t){return bump(vec3(4.*(t-.75),4.*(t-.5),4.*(t-.25)));}
+  /* light split by the circular grooves of the disc */
+  vec4 groove(vec3 L,vec3 E,vec3 n,vec3 tg,float tight){
+    vec3 H=L+E;float a=dot(H,tg),b=max(dot(H,n),.05);float e=tight*a/b;float s=exp(-e*e);
+    float u=abs(dot(H,normalize(cross(n,tg))))*4.2;vec3 c=vec3(0.);
+    for(int i=1;i<6;i++)c+=spec(u/float(i)-.12);
+    return vec4(c*s*.55,s);}
+  void main(){
+    if(K>3.5){float d=length(l.xy);float a=.34*pow(max(0.,1.-d),1.6);gl_FragColor=vec4(0.,0.,0.,a);return;}
+    vec3 n=normalize(N),E=normalize(vec3(0.,0.,P)-w);float r=length(l.xy);
+    vec3 tg=normalize(R*vec3(-l.y,l.x,0.)+1e-5);
+    vec3 L1=normalize(vec3(-.45,.75,.65)),L2=normalize(vec3(.8,-.25,.6)),L3=normalize(vec3(.1,-.9,.5));
+    float f=pow(1.-max(dot(n,E),0.),4.);
+    float up=.5+.5*reflect(-E,n).y;
+    if(K>1.5){ /* clear plastic edge */
+      float g=pow(max(dot(n,normalize(L1+E)),0.),18.)+pow(max(dot(n,normalize(L2+E)),0.),18.);
+      vec3 c=mix(vec3(.52,.55,.58),vec3(.95,.97,1.),up)+g;float a=.88;gl_FragColor=vec4(min(c,1.)*a,a);return;}
+    vec4 g1=groove(L1,E,n,tg,5.),g2=groove(L2,E,n,tg,6.5),g3=groove(L3,E,n,tg,8.);
+    vec3 rb=g1.rgb+g2.rgb*.8+g3.rgb*.5;float wh=g1.a+g2.a*.7+g3.a*.35;
+    float aa=.006;vec3 c;float a=1.;
+    float hub=1.-smoothstep(.275-aa,.275+aa,r);
+    float foil=smoothstep(.24-aa,.24+aa,r)*hub;
+    if(K<.5){ /* printed side */
+      vec3 art=texture2D(T,vec2(l.x*.5+.5,.5-l.y*.5)).rgb;
+      c=art*(.86+.2*up)+rb*.08+vec3(wh*wh*.12)+f*.35;
+      c=mix(c,vec3(.9),smoothstep(.978,.984,r)*.55);
+    }else{ /* data side */
+      float tr=.5+.5*sin(r*900.);
+      c=mix(vec3(.40,.42,.46),vec3(.80,.82,.86),up)*(.96+.04*tr)+rb*.95+vec3(wh*.12)+f*.4;
+      c*=1.-.10*smoothstep(.62,.625,r)*(1.-smoothstep(.93,.935,r));
+      c=mix(c,vec3(.75,.78,.82),smoothstep(.97,.976,r)*.6);
+    }
+    vec3 metal=mix(vec3(.5),vec3(.93),up)+rb*.35;
+    float ring=smoothstep(.012,.004,abs(r-.205))+.6*smoothstep(.008,.002,abs(r-.165));
+    vec3 clear=mix(vec3(.72),vec3(1.),up)+wh*.25;
+    float ca=.30+ring*.4+f*.5+wh*.12;
+    vec3 hc=mix(clear,metal,foil);float ha=mix(ca,1.,foil);
+    c=mix(c,hc,hub);a=clamp(mix(1.,ha,hub),0.,1.);
+    gl_FragColor=vec4(min(c,1.)*a,a);
+  }`;
+  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o};
+  const pr=gl.createProgram();gl.attachShader(pr,mk(gl.VERTEX_SHADER,VS));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw Error('link');gl.useProgram(pr);
+  /* the disc: two faces, a rounded outer edge, the hole */
+  const v=[],Z=.017,hole=.125,seg=128,b=.012;
+  const band=(r0,z0,r1,z1,n0,n1,k)=>{for(let i=0;i<seg;i++){
+    const A=i/seg*Math.PI*2,B=(i+1)/seg*Math.PI*2,pt=(r,z,t,n)=>[r*Math.cos(t),r*Math.sin(t),z,n[0]*Math.cos(t),n[0]*Math.sin(t),n[1],k];
+    const a0=pt(r0,z0,A,n0),b0=pt(r0,z0,B,n0),a1=pt(r1,z1,A,n1),b1=pt(r1,z1,B,n1);v.push(...a0,...a1,...b1,...a0,...b1,...b0)}};
+  band(hole,Z,1-b,Z,[0,1],[0,1],0);band(1-b,-Z,hole,-Z,[0,-1],[0,-1],1);
+  band(1-b,Z,1,Z-b,[.3,.95],[1,.1],2);band(1,Z-b,1,-Z+b,[1,.1],[1,-.1],2);band(1,-Z+b,1-b,-Z,[1,-.1],[.3,-.95],2);band(hole,-Z,hole,Z,[-1,0],[-1,0],2);
+  const nDisc=v.length/7;
+  for(const[a,c]of[[-1,-1],[1,-1],[1,1],[-1,-1],[1,1],[-1,1]])v.push(a,c,0,0,0,1,4);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(v),gl.STATIC_DRAW);
+  [['p',3,0],['n',3,12],['k',1,24]].forEach(([n,s,o])=>{const l=gl.getAttribLocation(pr,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,28,o)});
+  const U=Object.fromEntries(['R','C','S','V','P','T'].map(n=>[n,gl.getUniformLocation(pr,n)]));
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.CULL_FACE);
+  /* print each disc's art and title into a texture */
+  await document.fonts.load('700 40px Helv').catch(()=>0);
+  const an=gl.getExtension('EXT_texture_filter_anisotropic');
+  const tex=await Promise.all(music.map(async m=>{
+    const i=new Image;i.src=m.img;await i.decode();
+    const q=document.createElement('canvas');q.width=q.height=1024;const g=q.getContext('2d');g.drawImage(i,0,0,1024,1024);
+    g.fillStyle=m.dark?'#000':'#fff';g.font='700 50px Helv,Helvetica,Arial,sans-serif';g.textBaseline='middle';g.textAlign='center';
+    const s=m.plain?'':'shujaa, '+m.t,rad=438,wd=[...s].map(ch=>g.measureText(ch).width-1),tot=wd.reduce((a,b)=>a+b,0);let t=-tot/2/rad;
+    [...s].forEach((ch,j)=>{t+=wd[j]/2/rad;g.save();g.translate(512+rad*Math.sin(t),512-rad*Math.cos(t));g.rotate(t);g.fillText(ch,0,0);g.restore();t+=wd[j]/2/rad});
+    const o=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,o);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,q);gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return o}));
+  const mul=(a,b)=>{const o=[];for(let c=0;c<3;c++)for(let r=0;r<3;r++)o.push(a[r]*b[c*3]+a[r+3]*b[c*3+1]+a[r+6]*b[c*3+2]);return o};
+  const RX=t=>[1,0,0,0,Math.cos(t),Math.sin(t),0,-Math.sin(t),Math.cos(t)],RY=t=>[Math.cos(t),0,-Math.sin(t),0,1,0,Math.sin(t),0,Math.cos(t)],RZ=t=>[Math.cos(t),Math.sin(t),0,-Math.sin(t),Math.cos(t),0,0,0,1];
+  const st=music.map(()=>({f:0,to:0}));let W3=0,H3=0,mx=0,my=0,gx=0,gy=0,seen=false,raf=0,dirty=true;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W3=cv3.clientWidth;H3=cv3.clientHeight;cv3.width=W3*r;cv3.height=H3*r;gl.viewport(0,0,cv3.width,cv3.height);dirty=true;wake()};
+  const frame=t=>{
+    raf=0;if(!seen)return;
+    const box=cv3.getBoundingClientRect(),roll=calm?0:((box.top+box.height/2)/innerHeight-.5),s=t/1000;
+    gx+=(mx-gx)*.09;gy+=(my-gy)*.09;
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.V,W3,H3);
+    const d=discs[0].offsetWidth,P=d*2.9,rad=d*.47;gl.uniform1f(U.P,P);
+    const it=discs.map((e,i)=>({i,o:mid(e)-row.scrollLeft})).filter(a=>Math.abs(a.o)<W3/2+d).sort((a,b)=>Math.abs(b.o)-Math.abs(a.o));
+    for(const{i,o}of it){
+      const q=o/d,m=Math.max(-1,Math.min(1,q)),near=1-Math.abs(m),z=st[i];
+      z.f+=(z.to-z.f)*(calm?1:.075);if(Math.abs(z.to-z.f)<.0005)z.f=z.to;
+      const sway=calm?0:1,ty=-m*.95+near*(gx*.55+sway*(.20*Math.sin(s*.8+i)-.10)),tx=near*(gy*.4+sway*.07*Math.sin(s*.63+i*2))-roll*.95-.10;
+      const cx=o*.9,cy=calm?0:near*Math.sin(s*1.1)*d*.008,cz=-Math.abs(m)*d*.22;
+      gl.bindTexture(gl.TEXTURE_2D,tex[i]);
+      gl.uniformMatrix3fv(U.R,false,[rad*Math.max(.25,Math.abs(Math.cos(ty+z.f)))/rad,0,0,0,.05,0,0,0,1]);
+      gl.uniform3f(U.C,cx,-rad-d*.045,cz);gl.uniform1f(U.S,rad);gl.cullFace(gl.BACK);gl.drawArrays(gl.TRIANGLES,nDisc,6);
+      const R=mul(mul(RY(ty),RX(tx)),mul(RY(z.f),RZ(-m*1.9+z.f*2)));
+      gl.uniformMatrix3fv(U.R,false,R);gl.uniform3f(U.C,cx,cy,cz);
+      gl.cullFace(gl.FRONT);gl.drawArrays(gl.TRIANGLES,0,nDisc);gl.cullFace(gl.BACK);gl.drawArrays(gl.TRIANGLES,0,nDisc);
+    }
+    if(!row.classList.contains('gl'))row.classList.add('gl');
+    if(!calm)wake();
+  };
+  const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(frame)};
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wake()},{rootMargin:'80px'}).observe(cv3);
+  new ResizeObserver(size).observe(cv3);size();
+  row.addEventListener('scroll',wake,{passive:true});
+  row.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=row.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1});
+  row.addEventListener('pointerleave',()=>{mx=my=0});
+  discs.forEach((e,i)=>e.addEventListener('click',()=>{if(Math.abs(mid(e)-row.scrollLeft)<e.offsetWidth*.3)st[i].to+=Math.PI;wake()}));
+  row.addEventListener('scroll',()=>st.forEach((z,i)=>{if(i!==cur)z.to=Math.round(z.to/Math.PI/2)*Math.PI*2}),{passive:true});
+  cv3.addEventListener('webglcontextlost',()=>{console.warn('context lost');seen=false;row.classList.remove('gl');cv3.hidden=true});
+  $('flip').hidden=false;
+};
+disc3d().catch(e=>console.warn('Flat discs in use:',e.message));
+
+/* colour dot */
+const cols=['#ffffff',...music.map(m=>m.col)];
+function dot(){$('dot').style.background=cols[(c+1)%cols.length]}
+$('dot').onclick=()=>{c=(c+1)%cols.length;paint(cols[c]);dot()};dot();
+
+/* July logo flips in once when the footer comes into view, then stays still */
+if(!calm){$('july').classList.add('wait');const io=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){$('july').classList.remove('wait');io.disconnect()}},{rootMargin:'0px 0px -64px'});io.observe($('july'))}
+
+/* gigs */
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const up=gigs.filter(g=>day(g.date)>=today).sort((a,b)=>day(a.date)-day(b.date)),past=gigs.filter(g=>day(g.date)<today).sort((a,b)=>day(b.date)-day(a.date));
+const line=(g,p)=>`<li class="${p?'past':''}"><span>${day(g.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><span>${esc(g.venue)}, ${esc(g.city)}</span>${!p&&g.tickets?`<a href="${esc(g.tickets)}">→tickets</a>`:''}</li>`;
+$('giglist').innerHTML=(up.length?up.map(g=>line(g)).join(''):'<li class="none">Next dates land here soon.<br><a href="#book">→book one</a></li>')+past.map(g=>line(g,1)).join('');
+
+/* booking message */
+const F=['name','date','venue','city','set','kind'],L=['Name','Date','Venue','City','Set length','Event'];
+const val=k=>{const v=$('f-'+k).value.trim();return k==='date'&&v?day(v).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):v};
+const msg=()=>'Hi shujaa,\n\nI’d like to book you.\n\n'+F.map((k,i)=>L[i]+': '+val(k)).join('\n')+'\n';
+const mail=()=>$('send').href='mailto:bookings.shujaa@gmail.com?subject='+encodeURIComponent(['Booking shujaa',val('venue'),val('date')].filter(Boolean).join(', '))+'&body='+encodeURIComponent(msg());
+$('form').addEventListener('input',mail);$('form').addEventListener('submit',e=>e.preventDefault());
+const copy=(b,f)=>b.addEventListener('click',async()=>{const o=b.dataset.o||(b.dataset.o=b.textContent);try{await navigator.clipboard.writeText(f());b.textContent='→copied'}catch{b.textContent='→couldn’t copy'}setTimeout(()=>b.textContent=o,1800)});
+copy($('copymsg'),()=>'To: bookings.shujaa@gmail.com\n\n'+msg());copy($('copybio'),()=>{const b=$('bio').cloneNode(true);b.querySelectorAll('img').forEach(i=>i.replaceWith(i.alt));return b.textContent});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f:F.map(k=>$('f-'+k).value)}));
+const start=d=>{d?.f?.forEach((v,i)=>{if(v)$('f-'+F[i]).value=v});mail()};
+hot?.ready?hot.ready(start):start(hot?.data);
+
+/* photo trail */
+const hero=document.querySelector('.hero'),cv=hero.querySelector('canvas'),x=cv.getContext('2d');
+const pics=['oval','rust','seated','scarf','eyes'].map(n=>{const i=new Image;i.src='t-'+n+'.jpg';return i});
+let W=0,H=0,S=[],last=null,n=0,run=false,demo=false;
+const fit=()=>{const r=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)};
+new ResizeObserver(fit).observe(hero);fit();
+const LIFE=1500;
+const draw=t=>{
+  S=S.filter(s=>t-s.t<LIFE);x.clearRect(0,0,W,H);
+  const w=Math.max(56,Math.min(100,W*.14));
+  for(const s of S)if(s.i.naturalWidth)x.drawImage(s.i,s.x-w/2,s.y-w*.75,w,w*1.5);
+  if(S.length)requestAnimationFrame(draw);else run=false;
+};
+const stamp=(px,py)=>{
+  const gap=13,p=last||{x:px,y:py},d=Math.hypot(px-p.x,py-p.y);
+  if(last&&d<gap)return;
+  const k=last?Math.min(40,Math.floor(d/gap)):1,t=performance.now();
+  for(let j=1;j<=k;j++)S.push({x:p.x+(px-p.x)*j/k,y:p.y+(py-p.y)*j/k,i:pics[n%pics.length],t:t+j});
+  last={x:px,y:py};if(!run){run=true;requestAnimationFrame(draw)}
+};
+const lift=()=>{if(last)n++;last=null};
+if(!calm){
+  let still;
+  hero.addEventListener('pointermove',e=>{
+    if(demo){demo=false;lift()}if(e.target.closest('a,button'))return lift();
+    const r=hero.getBoundingClientRect();stamp(e.clientX-r.left,e.clientY-r.top);clearTimeout(still);still=setTimeout(lift,350);
+  });
+  for(const v of['pointerup','pointercancel','pointerleave'])hero.addEventListener(v,lift);
+  Promise.all(pics.map(i=>i.decode().catch(()=>0))).then(()=>{
+    lift();demo=true;const t0=performance.now();
+    const go=t=>{const k=(t-t0)/1500;if(!demo)return;if(k>=1){demo=false;return lift()}
+      stamp(W*(1.1-1.25*k),H*(.72+.13*Math.sin(k*9)));requestAnimationFrame(go)};
+    requestAnimationFrame(go);
+  });
+}
+}
+</script>
+</body>
+</html>
