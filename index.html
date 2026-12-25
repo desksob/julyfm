@@ -3,19 +3,20 @@
 <head>
 <meta charset="utf-8">
 <title>shujaa</title>
+<link rel="preload" href="heros-bold.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="shujaa. Deep house DJ and producer, Nairobi. Music, gigs and bookings.">
 <style>
-@font-face{font-family:Helv;src:local("Helvetica-Bold"),local("Helvetica Bold"),url(heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Helv;src:url(heros-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{color-scheme:light;--g:#fff;--k:#000;--pad:max(16px,1.6vw);--big:clamp(68px,11.6vw,150px);--mid:clamp(26px,4.4vw,58px)}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}a,button{touch-action:manipulation}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--g);color:var(--k);font:700 17px/1.25 Helv,Helvetica,Arial,sans-serif;letter-spacing:-.02em;overflow-x:clip;transition:background-color .5s;padding-bottom:60px}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}
+a{color:inherit;text-decoration:none}@media(hover:hover){a:hover{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.1em}}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 h1,h2,h3,p,ul{margin:0;padding:0;font-size:inherit}ul{list-style:none}
-h2{font-size:var(--big);line-height:.88;letter-spacing:-.055em}
+h2{margin-left:-.055em;font-size:var(--big);line-height:.88;letter-spacing:-.055em}
 button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 section{padding:clamp(56px,9vw,130px) var(--pad)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -25,25 +26,25 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 
 <style>
 .hero{position:relative;height:calc(100vh - 60px);height:calc(100svh - 60px);min-height:560px;padding:var(--pad);overflow:hidden;touch-action:pan-y;isolation:isolate;background:var(--g);transition:background-color .5s;user-select:none;-webkit-user-select:none}
-.hero h1{font-size:33.5vw;line-height:.74;letter-spacing:-.07em;margin:0 0 0 -.05em;padding-top:.05em}
-.hero nav{position:relative;z-index:3;margin-top:.72em;font-size:clamp(34px,10.4vw,60px);line-height:.98;letter-spacing:-.055em;display:flex;flex-wrap:wrap;column-gap:.3em}
+.hero h1{font-size:33.5vw;line-height:.74;letter-spacing:-.07em;margin:0 0 0 -.029em;padding-top:.05em}
+.hero nav{position:relative;z-index:3;margin:.72em 0 0 -.12em;font-size:clamp(34px,10.4vw,60px);line-height:.98;letter-spacing:-.055em;display:flex;flex-wrap:wrap;column-gap:.3em}
 .hero .me{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:78%;object-fit:cover;object-position:50% 22%;mix-blend-mode:multiply;pointer-events:none}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #dot{position:absolute;z-index:4;right:var(--pad);bottom:16px;width:48px;height:48px;border-radius:50%;background:#fff}
-#clock{position:absolute;z-index:1;left:var(--pad);bottom:23%;width:4.6em;line-height:1.1;font-size:16px}
+#clock{position:relative;z-index:1;margin-top:14px;line-height:1;font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
 .hero h1{font-size:min(20.5vw,58vh)}
 .hero nav{flex-direction:column;align-items:flex-start;margin-top:.6em;font-size:clamp(40px,min(6.2vw,10.5vh),104px)}
 .hero .me{left:auto;right:0;width:56%;height:100%;object-position:50% 30%}
-#clock{bottom:18px;width:auto}}
+#clock{position:absolute;left:var(--pad);bottom:16px;height:48px;margin:0;display:flex;align-items:center}}
 </style>
 <header class="hero" id="top">
   <img class="me" src="profile.jpg" alt="shujaa in profile, hood up, lit from behind">
   <h1>shujaa</h1>
   <nav aria-label="Main"><a href="#book">→book</a><a href="#music">→music</a><a href="#mashujaa">→radio</a><a href="#gigs">→gigs</a><a href="https://instagram.com/shujaa.ofc">→IG</a></nav>
-  <canvas aria-hidden="true"></canvas>
   <p id="clock">Nairobi</p>
-  <button id="dot" type="button" aria-label="Change the page colour"></button>
+  <canvas aria-hidden="true"></canvas>
+    <button id="dot" type="button" aria-label="Change the page colour"></button>
 </header>
 
 <style>
@@ -52,7 +53,7 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 .deep div{padding:28px var(--pad) clamp(56px,9vw,110px);display:grid;gap:26px}
 .deep p{font-size:clamp(22px,2.5vw,34px);line-height:1.18;letter-spacing:-.04em;max-width:24em}
 .deep .rip{white-space:nowrap}.deep .rip img{display:inline-block;width:auto;height:1.24em;min-height:0;margin:-.12em 0 -.183em;vertical-align:baseline}
-.deep button{justify-self:start;min-height:44px}
+.deep button{margin-left:-.12em;justify-self:start;min-height:44px}
 @media(min-width:760px){.deep{grid-template-columns:1fr 1fr;align-items:stretch}.deep img{height:100%;min-height:680px}.deep div{align-content:space-between;padding-top:var(--pad);padding-bottom:var(--pad)}}
 </style>
 <section class="deep" id="about">
@@ -66,7 +67,7 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 
 <style>
 #music{padding-inline:0;overflow:hidden}
-#music>h2,.info{margin-inline:var(--pad)}
+#music>h2{margin:0 var(--pad) 0 calc(var(--pad) - .06em)}.info{margin-inline:var(--pad)}
 .row{--d:min(78vw,560px,58vh);display:flex;gap:clamp(12px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px calc(50% - var(--d)/2) 30px}
 .row::-webkit-scrollbar{display:none}
 .stage{position:relative}#gl{position:absolute;inset:-30px 0;width:100%;height:calc(100% + 60px);pointer-events:none}.row{position:relative}.row.gl span{opacity:0}.step{align-items:center}
@@ -80,8 +81,8 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 .info h3{font-size:var(--mid);line-height:.95;letter-spacing:-.05em}
 .info .th img{display:block;width:100%;height:auto}
 .info li{display:flex;justify-content:space-between;gap:16px;border-top:2px solid;padding:11px 0}.info ul{border-bottom:2px solid}
-.go{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--mid);letter-spacing:-.05em;line-height:1.1}
-.step{display:flex;justify-content:space-between;margin-inline:var(--pad)}.step button{font-size:var(--mid);width:56px;height:64px;line-height:1;text-align:left}.step button:last-child{text-align:right}
+.go{margin-left:-.12em;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:var(--mid);letter-spacing:-.05em;line-height:1.1}
+.step{display:flex;justify-content:space-between;margin-inline:var(--pad)}.step button{font-size:var(--mid);width:56px;height:64px;line-height:1;text-align:left}.step button:first-child{margin-left:-.1em}.step button:last-child{margin-right:-.12em;text-align:right}
 @media(min-width:760px){.info{grid-template-columns:1fr 1fr;align-items:start}.info .go{grid-column:2}.info .th{grid-row:2/5}.info h3{grid-row:1}}
 </style>
 <section id="music">
@@ -94,9 +95,9 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 
 <style>
 #mashujaa{background:#000;color:#fff;padding-inline:0;container-type:inline-size}
-#mashujaa h2{font-size:calc((100cqw - 2*var(--pad))/6.65);letter-spacing:-.065em;white-space:nowrap;margin:0 var(--pad) 0 calc(var(--pad) - .05em)}
+#mashujaa h2{font-size:calc((100cqw - 2*var(--pad))/6.65);letter-spacing:-.065em;white-space:nowrap;margin:0 var(--pad) 0 calc(var(--pad) - .066em)}
 .about{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:22px var(--pad) 0;font-size:clamp(20px,2.5vw,34px);line-height:1.1;letter-spacing:-.04em}
-.about a{display:inline-block;margin-top:.7em}.about img{flex:none;width:clamp(116px,20vw,280px);height:auto}
+.about a{display:inline-block;margin:.7em 0 0 -.12em}.about img{flex:none;width:clamp(116px,20vw,280px);height:auto}
 .posters{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;padding:32px var(--pad) 0}.posters::-webkit-scrollbar{display:none}
 .posters img{display:block;flex:0 0 min(76vw,420px);width:min(76vw,420px);height:auto;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start}
 @media(min-width:760px){.posters img{flex:1 1 0;width:0}}
@@ -115,9 +116,10 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 <style>
 #gigs{background:#000;color:#fff;padding-inline:0;padding-top:0}
 #gigs img{display:block;width:100%;height:min(74vw,66vh);object-fit:cover;object-position:52% 25%}
-#gigs h2,#giglist{margin:28px var(--pad) 0}
+#giglist{margin:28px var(--pad) 0}#gigs h2{margin:28px var(--pad) 0 calc(var(--pad) - .034em)}
 #giglist li{display:grid;grid-template-columns:5.2em 1fr auto;gap:12px;border-top:2px solid;padding:14px 0;font-size:clamp(18px,2.4vw,30px);letter-spacing:-.035em}
 #giglist li.past{opacity:.55}
+#giglist .none a{display:inline-block;margin-left:-.12em}
 #giglist .none{display:block;font-size:var(--mid);line-height:1;letter-spacing:-.05em;border:0;padding:0}
 </style>
 <section id="gigs">
@@ -151,17 +153,16 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 
 <style>
 footer{background:#000;color:#fff;padding:clamp(48px,7vw,90px) var(--pad) 28px}
-footer li a{display:block;font-size:clamp(40px,14.2vw,150px);line-height:.98;letter-spacing:-.06em}
+footer li a{display:block;margin-left:-.12em;font-size:clamp(40px,14.2vw,150px);line-height:.98;letter-spacing:-.06em}
 footer p{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:48px 0 0}
 .july{display:flex;align-items:center;gap:9px;min-height:44px;perspective:300px}.july:hover{text-decoration:none}
 .july img{display:block;width:34px;height:34px;animation:flip 1.1s cubic-bezier(.2,.7,.2,1) both}
 .july.wait img{animation:none;opacity:0}
 @keyframes flip{from{transform:rotateY(-540deg) scale(.4);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
 .bar{position:fixed;z-index:9;inset:auto 0 0;height:60px;background:#000;color:#fff;border-top:1px solid #444;display:flex;align-items:center;gap:12px;padding:0 var(--pad)}
-.bar img{width:40px;height:40px;border-radius:50%;flex:none;animation:spin 5s linear infinite;-webkit-mask:radial-gradient(circle,#0000 9%,#000 11%);mask:radial-gradient(circle,#0000 9%,#000 11%)}
+.bar img{width:40px;height:40px;border-radius:50%;flex:none;-webkit-mask:radial-gradient(circle,#0000 9%,#000 11%);mask:radial-gradient(circle,#0000 9%,#000 11%)}
 .bar b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar a{white-space:nowrap;line-height:60px}
-@keyframes spin{to{transform:rotate(1turn)}}
 </style>
 <footer>
   <ul>
@@ -299,20 +300,20 @@ const disc3d=async()=>{
     if(an)gl.texParameterf(gl.TEXTURE_2D,an.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(an.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));return o}));
   const mul=(a,b)=>{const o=[];for(let c=0;c<3;c++)for(let r=0;r<3;r++)o.push(a[r]*b[c*3]+a[r+3]*b[c*3+1]+a[r+6]*b[c*3+2]);return o};
   const RX=t=>[1,0,0,0,Math.cos(t),Math.sin(t),0,-Math.sin(t),Math.cos(t)],RY=t=>[Math.cos(t),0,-Math.sin(t),0,1,0,Math.sin(t),0,Math.cos(t)],RZ=t=>[Math.cos(t),Math.sin(t),0,-Math.sin(t),Math.cos(t),0,0,0,1];
-  const st=music.map(()=>({f:0,to:0}));let W3=0,H3=0,mx=0,my=0,gx=0,gy=0,seen=false,raf=0,dirty=true;
-  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W3=cv3.clientWidth;H3=cv3.clientHeight;cv3.width=W3*r;cv3.height=H3*r;gl.viewport(0,0,cv3.width,cv3.height);dirty=true;wake()};
+  const st=music.map(()=>({f:0,to:0}));let W3=0,H3=0,mx=0,my=0,gx=0,gy=0,seen=false,raf=0,moved=0;
+  const size=()=>{const r=Math.min(devicePixelRatio||1,2);W3=cv3.clientWidth;H3=cv3.clientHeight;cv3.width=W3*r;cv3.height=H3*r;gl.viewport(0,0,cv3.width,cv3.height);wake()};
   const frame=t=>{
     raf=0;if(!seen)return;
-    const box=cv3.getBoundingClientRect(),roll=calm?0:((box.top+box.height/2)/innerHeight-.5),s=t/1000;
-    gx+=(mx-gx)*.09;gy+=(my-gy)*.09;
+    let busy=t-moved<250;
+    gx+=(mx-gx)*.12;gy+=(my-gy)*.12;if(Math.abs(mx-gx)+Math.abs(my-gy)>.002)busy=true;
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.V,W3,H3);
     const d=discs[0].offsetWidth,P=d*2.9,rad=d*.47;gl.uniform1f(U.P,P);
     const it=discs.map((e,i)=>({i,o:mid(e)-row.scrollLeft})).filter(a=>Math.abs(a.o)<W3/2+d).sort((a,b)=>Math.abs(b.o)-Math.abs(a.o));
     for(const{i,o}of it){
       const q=o/d,m=Math.max(-1,Math.min(1,q)),near=1-Math.abs(m),z=st[i];
-      z.f+=(z.to-z.f)*(calm?1:.075);if(Math.abs(z.to-z.f)<.0005)z.f=z.to;
-      const sway=calm?0:1,ty=-m*.95+near*(gx*.55+sway*(.20*Math.sin(s*.8+i)-.10)),tx=near*(gy*.4+sway*.07*Math.sin(s*.63+i*2))-roll*.95-.10;
-      const cx=o*.9,cy=calm?0:near*Math.sin(s*1.1)*d*.008,cz=-Math.abs(m)*d*.22;
+      z.f+=(z.to-z.f)*(calm?1:.075);if(Math.abs(z.to-z.f)<.0005)z.f=z.to;else busy=true;
+      const ty=-m*.95+near*(gx*.5-.16),tx=near*gy*.35-.1;
+      const cx=o*.9,cy=0,cz=-Math.abs(m)*d*.22;
       gl.bindTexture(gl.TEXTURE_2D,tex[i]);
       gl.uniformMatrix3fv(U.R,false,[rad*Math.max(.25,Math.abs(Math.cos(ty+z.f)))/rad,0,0,0,.05,0,0,0,1]);
       gl.uniform3f(U.C,cx,-rad-d*.045,cz);gl.uniform1f(U.S,rad);gl.cullFace(gl.BACK);gl.drawArrays(gl.TRIANGLES,nDisc,6);
@@ -321,14 +322,14 @@ const disc3d=async()=>{
       gl.cullFace(gl.FRONT);gl.drawArrays(gl.TRIANGLES,0,nDisc);gl.cullFace(gl.BACK);gl.drawArrays(gl.TRIANGLES,0,nDisc);
     }
     if(!row.classList.contains('gl'))row.classList.add('gl');
-    if(!calm)wake();
+    if(busy)wake();
   };
   const wake=()=>{if(!raf&&seen)raf=requestAnimationFrame(frame)};
-  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wake()},{rootMargin:'80px'}).observe(cv3);
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;wake()},{rootMargin:'700px'}).observe(cv3);
   new ResizeObserver(size).observe(cv3);size();
-  row.addEventListener('scroll',wake,{passive:true});
-  row.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=row.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1});
-  row.addEventListener('pointerleave',()=>{mx=my=0});
+  row.addEventListener('scroll',()=>{moved=performance.now();wake()},{passive:true});
+  row.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=row.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;wake()});
+  row.addEventListener('pointerleave',()=>{mx=my=0;wake()});
   discs.forEach((e,i)=>e.addEventListener('click',()=>{if(Math.abs(mid(e)-row.scrollLeft)<e.offsetWidth*.3)st[i].to+=Math.PI;wake()}));
   row.addEventListener('scroll',()=>st.forEach((z,i)=>{if(i!==cur)z.to=Math.round(z.to/Math.PI/2)*Math.PI*2}),{passive:true});
   cv3.addEventListener('webglcontextlost',()=>{console.warn('context lost');seen=false;row.classList.remove('gl');cv3.hidden=true});
@@ -367,7 +368,7 @@ hot?.ready?hot.ready(start):start(hot?.data);
 /* photo trail */
 const hero=document.querySelector('.hero'),cv=hero.querySelector('canvas'),x=cv.getContext('2d');
 const pics=['oval','rust','seated','scarf','eyes'].map(n=>{const i=new Image;i.src='t-'+n+'.jpg';return i});
-let W=0,H=0,S=[],last=null,n=0,run=false,demo=false;
+let W=0,H=0,S=[],last=null,n=0,run=false,down=null,armed=false;
 const fit=()=>{const r=Math.min(devicePixelRatio||1,2);W=hero.clientWidth;H=hero.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)};
 new ResizeObserver(fit).observe(hero);fit();
 const LIFE=1500;
@@ -388,16 +389,13 @@ const lift=()=>{if(last)n++;last=null};
 if(!calm){
   let still;
   hero.addEventListener('pointermove',e=>{
-    if(demo){demo=false;lift()}if(e.target.closest('a,button'))return lift();
+    if(e.target.closest('a,button'))return lift();
+    if(e.pointerType!=='touch'&&!armed){armed=true;return}
+    if(e.pointerType==='touch'){if(!down)return;if(!down.go){const dx=Math.abs(e.clientX-down.x),dy=Math.abs(e.clientY-down.y);if(dx<12||dx<dy*1.5)return;down.go=true}}
     const r=hero.getBoundingClientRect();stamp(e.clientX-r.left,e.clientY-r.top);clearTimeout(still);still=setTimeout(lift,350);
   });
-  for(const v of['pointerup','pointercancel','pointerleave'])hero.addEventListener(v,lift);
-  Promise.all(pics.map(i=>i.decode().catch(()=>0))).then(()=>{
-    lift();demo=true;const t0=performance.now();
-    const go=t=>{const k=(t-t0)/1500;if(!demo)return;if(k>=1){demo=false;return lift()}
-      stamp(W*(1.1-1.25*k),H*(.72+.13*Math.sin(k*9)));requestAnimationFrame(go)};
-    requestAnimationFrame(go);
-  });
+  hero.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY});
+  for(const v of['pointerup','pointercancel','pointerleave'])hero.addEventListener(v,()=>{down=null;lift()});
 }
 }
 </script>
