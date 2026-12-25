@@ -116,7 +116,7 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 
 <style>
 #gigs{background:#000;color:#fff;padding-inline:0;padding-top:0}
-#gigs img{display:block;width:100%;height:min(74vw,66vh);object-fit:cover;object-position:52% 25%}
+#gigs img{display:block;width:100%;height:min(74vw,66vh);object-fit:cover;object-position:50% 50%}
 #giglist{margin:28px var(--pad) 0}#gigs h2{margin:28px var(--pad) 0 calc(var(--pad) - .034em)}
 #giglist li{display:grid;grid-template-columns:5.2em 1fr auto;gap:12px;border-top:2px solid;padding:14px 0;font-size:clamp(18px,2.4vw,30px);letter-spacing:-.035em}
 #giglist li.past{opacity:.55}
@@ -124,9 +124,37 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 #giglist .none{display:block;font-size:var(--mid);line-height:1;letter-spacing:-.05em;border:0;padding:0}
 </style>
 <section id="gigs">
-  <img src="live.jpg" loading="lazy" alt="Two DJs at the decks under red and blue light">
+  <img src="live.jpg" loading="lazy" alt="shujaa from behind the decks, facing a full room">
   <h2>gigs</h2>
   <ul id="giglist"></ul>
+</section>
+
+<style>
+#photos{background:#000;color:#fff;padding:0 0 clamp(36px,6vw,64px)}
+.strip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:12px var(--pad)}.strip::-webkit-scrollbar{display:none}
+.strip img{flex:none;display:block;height:min(108vw,64vh);width:auto;background:#111}
+#photos .step{margin-top:6px}
+@media (min-width:900px) and (min-height:540px) and (orientation:landscape){#photos{padding:12px 0 var(--gap)}.strip img{height:calc(var(--vh) - 84px - var(--gap))}}
+</style>
+<section id="photos" aria-label="Gig photos">
+  <div class="strip" id="strip" tabindex="0" role="group" aria-label="Gig photos, swipe sideways">
+    <img src="p01.jpg" width="767" height="1150" loading="lazy" alt="shujaa at the decks under a screen that reads Shujaa the DJ">
+    <img src="p02.jpg" width="767" height="1150" loading="lazy" alt="shujaa from behind with a hand up to the crowd">
+    <img src="p03.jpg" width="1725" height="1150" loading="lazy" alt="shujaa mixing in a beam of light, black and white">
+    <img src="p04.jpg" width="767" height="1150" loading="lazy" alt="shujaa with a hand to his headphones, black and white">
+    <img src="p05.jpg" width="1725" height="1150" loading="lazy" alt="shujaa at the decks under blue light">
+    <img src="p06.jpg" width="767" height="1150" loading="lazy" alt="The name Shujaa on a screen above the crowd">
+    <img src="p07.jpg" width="767" height="1150" loading="lazy" alt="shujaa looking down at the mixer">
+    <img src="p08.jpg" width="767" height="1150" loading="lazy" alt="shujaa behind the decks, bright black and white">
+    <img src="p09.jpg" width="767" height="1150" loading="lazy" alt="shujaa mixing with a red laser behind him">
+    <img src="p10.jpg" width="767" height="1150" loading="lazy" alt="shujaa in headphones at a daytime set">
+    <img src="p11.jpg" width="767" height="1150" loading="lazy" alt="shujaa side on in green and purple light">
+    <img src="p12.jpg" width="767" height="1150" loading="lazy" alt="shujaa in profile in dark blue light">
+    <img src="p13.jpg" width="767" height="1150" loading="lazy" alt="shujaa mixing, black and white">
+    <img src="p14.jpg" width="767" height="1150" loading="lazy" alt="shujaa playing the Nani’s Cafe Party booth">
+    <img src="p15.jpg" width="767" height="1150" loading="lazy" alt="shujaa in silhouette under a yellow beam">
+  </div>
+  <div class="step"><button type="button" id="pback" aria-label="Earlier photos">←</button><button type="button" id="pmore" aria-label="More photos">→</button></div>
 </section>
 
 <style>
@@ -216,7 +244,7 @@ section{padding-top:var(--gap);padding-bottom:var(--gap)}
 .posters img{--h:max(230px,calc(100vh - 60px - 100vw/6.9 - 3*var(--gap)));flex:none;height:var(--h);width:calc(var(--h)*.75)}
 #gigs{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);grid-template-rows:auto 1fr;padding:0;height:var(--vh);min-height:400px}
 #gigs h2{margin-top:var(--gap)}#giglist{margin-top:var(--gap)}
-#gigs img{grid-area:1/2/3/3;height:100%;object-position:60% 40%}
+#gigs img{grid-area:1/2/3/3;height:100%;object-position:52% 50%}
 #giglist .none{line-height:1.05}
 #book{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--pad);min-height:var(--vh);align-content:start}
 #book form{grid-area:1/2;margin-top:.4em}#book .mail{grid-area:2/2}
@@ -403,6 +431,10 @@ $('dot').onclick=()=>{c=(c+1)%cols.length;paint(cols[c]);dot()};dot();
 
 /* July logo flips in once when the footer comes into view, then stays still */
 if(!calm){$('july').classList.add('wait');const io=new IntersectionObserver(e=>{if(e[e.length-1].isIntersecting){$('july').classList.remove('wait');io.disconnect()}},{rootMargin:'0px 0px -64px'});io.observe($('july'))}
+
+/* gig photo strip */
+const strip=$('strip'),slide=d=>strip.scrollBy({left:d*strip.clientWidth*.8,behavior:calm?'auto':'smooth'});
+$('pback').onclick=()=>slide(-1);$('pmore').onclick=()=>slide(1);
 
 /* gigs */
 const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
