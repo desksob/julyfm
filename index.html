@@ -51,7 +51,8 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 .deep{background:#000;color:#fff;padding:0;position:relative;display:grid}
 .deep img{width:100%;height:min(130vw,920px);object-fit:cover;object-position:50% 24%;display:block}
 .deep div{padding:28px var(--pad) clamp(56px,9vw,110px);display:grid;gap:26px}
-.deep p{font-size:clamp(22px,2.5vw,34px);line-height:1.18;letter-spacing:-.04em;max-width:24em}
+.deep p{font-size:clamp(22px,2.5vw,34px);line-height:1.25;letter-spacing:-.04em;max-width:24em}
+.deep .zync{display:inline-block;width:auto;height:1.093em;min-height:0;margin:0 .02em -0.273em;vertical-align:baseline}
 .deep .rip{white-space:nowrap}.deep .rip img{display:inline-block;width:auto;height:1.24em;min-height:0;margin:-.12em 0 -.183em;vertical-align:baseline}
 .deep button{margin-left:-.12em;justify-self:start;min-height:44px}
 @media(min-width:760px){.deep{grid-template-columns:1fr 1fr;align-items:stretch}.deep img{height:100%;min-height:680px}.deep div{align-content:space-between;padding-top:var(--pad);padding-bottom:var(--pad)}}
@@ -60,7 +61,7 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
   <img src="eyes.jpg" loading="lazy" alt="shujaa pulling a black scarf up to his eyes">
   <div>
     <h2>gone<br>deep.</h2>
-    <p id="bio">shujaa is a DJ and producer from Nairobi. He plays and makes deep house. His single “Solace” is out now on ZYNC Records, and he has his own series, MASHUJAA FM, on <a class="rip" href="https://july.rip"><img src="july-rip.png" width="324" height="160" alt="July"></a>, the independent Nairobi radio station.</p>
+    <p id="bio">shujaa is a DJ and producer from Nairobi. He plays and makes deep house. His single “Solace” is out now on <img class="zync" src="zync.png" width="670" height="208" alt="ZYNC Records">, and he has his own series, MASHUJAA FM, on <a class="rip" href="https://july.rip"><img src="july-rip.png" width="324" height="160" alt="July"></a>, the independent Nairobi radio station.</p>
     <button type="button" id="copybio">→copy bio</button>
   </div>
 </section>
