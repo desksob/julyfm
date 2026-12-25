@@ -67,7 +67,7 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 <style>
 #music{padding-inline:0;overflow:hidden}
 #music>h2,.info{margin-inline:var(--pad)}
-.row{--d:min(78vw,560px,58vh);display:flex;gap:clamp(12px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px calc(50vw - var(--d)/2) 30px}
+.row{--d:min(78vw,560px,58vh);display:flex;gap:clamp(12px,2vw,30px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:34px calc(50% - var(--d)/2) 30px}
 .row::-webkit-scrollbar{display:none}
 .stage{position:relative}#gl{position:absolute;inset:-30px 0;width:100%;height:calc(100% + 60px);pointer-events:none}.row{position:relative}.row.gl span{opacity:0}.step{align-items:center}
 .disc{flex:none;width:var(--d);aspect-ratio:1;scroll-snap-align:center;position:relative;border-radius:50%;display:block}
@@ -93,8 +93,8 @@ section{padding:clamp(56px,9vw,130px) var(--pad)}
 </section>
 
 <style>
-#mashujaa{background:#000;color:#fff;padding-inline:0}
-#mashujaa h2{font-size:calc((100vw - 2*var(--pad))/6.65);letter-spacing:-.065em;white-space:nowrap;margin:0 var(--pad) 0 calc(var(--pad) - .05em)}
+#mashujaa{background:#000;color:#fff;padding-inline:0;container-type:inline-size}
+#mashujaa h2{font-size:calc((100cqw - 2*var(--pad))/6.65);letter-spacing:-.065em;white-space:nowrap;margin:0 var(--pad) 0 calc(var(--pad) - .05em)}
 .about{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:22px var(--pad) 0;font-size:clamp(20px,2.5vw,34px);line-height:1.1;letter-spacing:-.04em}
 .about a{display:inline-block;margin-top:.7em}.about img{flex:none;width:clamp(116px,20vw,280px);height:auto}
 .posters{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;padding:32px var(--pad) 0}.posters::-webkit-scrollbar{display:none}
@@ -214,7 +214,7 @@ let turned=false;
 row.addEventListener('scroll',()=>{
   const x=row.scrollLeft;let b=0;
   discs.forEach((d,i)=>{const o=mid(d)-x;if(!calm)d.firstChild.querySelectorAll('img,svg').forEach(e=>e.style.transform=`rotate(${o*.32}deg)`);if(Math.abs(o)<Math.abs(mid(discs[b])-x))b=i});
-  if(x>4)turned=true;
+  if(b)turned=true;
   pick(b,turned);
 },{passive:true});
 discs.forEach((d,i)=>d.addEventListener('click',()=>{turned=true;pick(i,true);to(i)}));
